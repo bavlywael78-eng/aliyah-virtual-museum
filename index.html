@@ -4,262 +4,282 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aliyah's Love Museum ❤️</title>
+<title>Aliyah's Virtual Museum ❤️</title>
+
 <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 
 <style>
-body {margin:0;font-family:Arial,sans-serif}
-#intro {
-position:fixed;inset:0;z-index:10;
-background:linear-gradient(135deg,#190b18,#71304f);
-color:white;display:flex;flex-direction:column;
-align-items:center;justify-content:center;
-text-align:center;padding:25px;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #160b18;
 }
-#intro h1 {color:#ffb4d5;font-size:30px}
-#intro button {
-background:#ff8fbd;border:0;border-radius:25px;
-padding:16px 30px;font-size:18px;color:#40142d;
+.panel {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(20, 5, 22, 0.94);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 22px;
+  box-sizing: border-box;
 }
-#hint {
-position:fixed;top:12px;left:0;right:0;
-z-index:5;text-align:center;color:white;
-text-shadow:0 2px 5px black;pointer-events:none;
+h1 { color: #ff9bc9; }
+button {
+  border: 0;
+  border-radius: 25px;
+  padding: 14px 28px;
+  margin: 10px;
+  font-size: 18px;
+  background: #ff75b5;
+  color: white;
+  cursor: pointer;
 }
-#controls {
-position:fixed;bottom:20px;left:0;right:0;
-z-index:5;display:flex;justify-content:center;gap:10px;
+input, textarea {
+  width: 90%;
+  max-width: 420px;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  margin: 10px;
+  font-size: 16px;
 }
-#controls button {
-width:55px;height:52px;border:1px solid #ffc0dc;
-border-radius:15px;background:#38182d;
-color:white;font-size:23px;
+#messageResult {
+  white-space: pre-wrap;
+  color: #ffc1df;
+  font-size: 20px;
+  max-width: 500px;
 }
+.hidden { display: none !important; }
 </style>
 </head>
 
 <body>
 
-<div id="intro">
-<h1>❤️ Aliyah's Love Museum ❤️</h1>
-<p>Welcome to our little world.</p>
-<p>Every picture has a memory.<br>
-Every memory has a place in my heart.</p>
-<button onclick="startMuseum()">Enter Our Museum ✨</button>
+<!-- البداية -->
+<div class="panel" id="welcome">
+  <h1>Welcome to our Museum ❤️</h1>
+  <p>A special place made for Aliyah</p>
+  <button onclick="startMuseum()">Enter Museum</button>
 </div>
 
-<div id="hint">Drag to look around • Use arrows to walk</div>
-
-<div id="controls">
-<button onclick="move(1)">↑</button>
-<button onclick="move(-1)">↓</button>
-<button onclick="move(2)">←</button>
-<button onclick="move(3)">→</button>
+<!-- التحية -->
+<div class="panel hidden" id="hello">
+  <h1>Hi babe ❤️</h1>
+  <p>I'm happy you're here.</p>
+  <button onclick="walkToScreen()">Let's go</button>
 </div>
 
-<a-scene
-background="color: #160d18"
-renderer="antialias: true">
+<!-- الانتقال للشاشة -->
+<div class="panel hidden" id="walking">
+  <h1>Come with me ❤️</h1>
+  <p>I have something special for you.</p>
+  <button onclick="showProposal()">Continue</button>
+</div>
 
-<a-assets>
-  <a-entity
-  gltf-model="#boy"
-  position="-1 0 -1"
-  scale="1 1 1">
-</a-entity>
+<!-- السؤال -->
+<div class="panel hidden" id="proposal">
+  <h1>Will you marry me? 💍</h1>
+  <button id="yesButton" onclick="chooseYes()">YES ❤️</button>
+  <button id="noButton" onclick="chooseNo()">NO</button>
+</div>
 
-<a-entity
-  gltf-model="#girl"
-  position="1 0 -1"
-  scale="1 1 1">
-</a-entity>
-<img id="photo1" crossorigin="anonymous" src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg">
-<img id="photo2" crossorigin="anonymous" src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg">
-<img id="photo3" crossorigin="anonymous" src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg">
-<img id="photo4" crossorigin="anonymous" src="https://i.ibb.co/Qj6dLzBd/file-0000000038a882109c90ba886dfee0ca.png">
-<img id="photo5" crossorigin="anonymous" src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg">
-  
-<img id="photo6" crossorigin="anonymous" src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg">
-<img id="photo7" crossorigin="anonymous" src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg">
-<img id="photo8" crossorigin="anonymous" src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg">
-<img id="photo9" crossorigin="anonymous" src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg">
-<img id="photo10" crossorigin="anonymous" src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg">
-</a-assets>
-<a-asset-item id="boy" src="Casual_man.glb"></a-asset-item>
-<a-asset-item id="girl" src="Casual_woman.Glb"></a-asset-item>
-<!-- Floor and ceiling -->
-<a-plane rotation="-90 0 0" width="10" height="32"
-position="0 0 -8" color="#392536"></a-plane>
+<!-- الرسالة التي تكتبها بنفسك -->
+<div class="panel hidden" id="messagePanel">
+  <h1>You made me happy! ❤️</h1>
+  <p>Write your own message:</p>
+  <textarea id="myMessage" rows="5"
+    placeholder="Write your message here..."></textarea>
+  <button onclick="showMyMessage()">Show my message</button>
+</div>
 
-<a-plane rotation="90 0 0" width="10" height="32"
-position="0 6 -8" color="#211421"></a-plane>
+<div class="panel hidden" id="finalPanel">
+  <h1>❤️</h1>
+  <div id="messageResult"></div>
+</div>
 
-<!-- Walls -->
-<a-box position="-5 3 -8" width=".3" height="6" depth="32" color="#512d48"></a-box>
-<a-box position="5 3 -8" width=".3" height="6" depth="32" color="#512d48"></a-box>
-<a-box position="0 3 8" width="10" height="6" depth=".3" color="#512d48"></a-box>
-<a-box position="0 3 -24" width="10" height="6" depth=".3" color="#512d48"></a-box>
+<a-scene background="color: #241629">
 
-<!-- Lights -->
-<a-light type="ambient" color="#e8b6d0" intensity="0.8"></a-light>
-<a-light type="point" position="0 5 2" color="#ff9fc9" intensity="1.5"></a-light>
-<a-light type="point" position="0 5 -7" color="#ff9fc9" intensity="1.5"></a-light>
-<a-light type="point" position="0 5 -16" color="#ff9fc9" intensity="1.5"></a-light>
+  <a-assets>
+    <a-asset-item id="boy" src="./Casual_man.glb"></a-asset-item>
+    <a-asset-item id="girl" src="./Casual_woman.Glb"></a-asset-item>
 
-<!-- Museum title -->
-<a-text value="OUR LITTLE STORY"
-position="0 4.8 7.7" align="center"
-color="#ffd2e7" width="8"></a-text>
+    <img id="photo1" crossorigin="anonymous"
+      src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg">
+    <img id="photo2" crossorigin="anonymous"
+      src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg">
+    <img id="photo3" crossorigin="anonymous"
+      src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg">
+    <img id="photo5" crossorigin="anonymous"
+      src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg">
+    <img id="photo6" crossorigin="anonymous"
+      src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg">
+    <img id="photo7" crossorigin="anonymous"
+      src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg">
+    <img id="photo8" crossorigin="anonymous"
+      src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg">
+    <img id="photo9" crossorigin="anonymous"
+      src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg">
+    <img id="photo10" crossorigin="anonymous"
+      src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg">
+  </a-assets>
 
-<!-- LEFT WALL: FIVE PHOTOS -->
+  <!-- الغرفة -->
+  <a-plane rotation="-90 0 0" width="10" height="36"
+    color="#39263f" position="0 0 -10"></a-plane>
 
-<a-plane position="-4.87 2.8 4" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 4" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo1; shader: flat"></a-plane>
-<a-text value="Our first memories"
-position="-4.78 1.25 4" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <a-plane rotation="90 0 0" width="10" height="36"
+    color="#241629" position="0 5 -10"></a-plane>
 
-<a-plane position="-4.87 2.8 -2" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -2" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo2; shader: flat"></a-plane>
-<a-text value="Beautiful moments"
-position="-4.78 1.25 -2" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <a-plane rotation="0 90 0" width="36" height="5"
+    color="#4b3150" position="-5 2.5 -10"></a-plane>
 
-<a-plane position="-4.87 2.8 -8" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -8" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo3; shader: flat"></a-plane>
-<a-text value="You and Me"
-position="-4.78 1.25 -8" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <a-plane rotation="0 -90 0" width="36" height="5"
+    color="#4b3150" position="5 2.5 -10"></a-plane>
 
-<a-plane position="-4.87 2.8 -14" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -14" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo4; shader: flat"></a-plane>
-<a-text value="Sweet memories"
-position="-4.78 1.25 -14" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <a-plane width="10" height="5" color="#241629"
+    position="0 2.5 -28"></a-plane>
 
-<a-plane position="-4.87 2.8 -20" rotation="0 90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="-4.82 2.8 -20" rotation="0 90 0"
-width="2" height="2.5" material="src: #photo5; shader: flat"></a-plane>
-<a-text value="Forever together"
-position="-4.78 1.25 -20" rotation="0 90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <!-- إضاءة -->
+  <a-light type="ambient" intensity="1.5"></a-light>
+  <a-light type="point" intensity="1.8"
+    position="0 4 0" distance="20"></a-light>
+  <a-light type="point" intensity="1.5"
+    position="0 4 -12" distance="20"></a-light>
 
-<!-- RIGHT WALL: FIVE PHOTOS -->
+  <!-- الشخصيات -->
+  <a-entity id="boyCharacter"
+    position="-1 0 1"
+    rotation="0 0 0"
+    scale="0.8 0.8 0.8">
+    <a-entity gltf-model="#boy"></a-entity>
+  </a-entity>
 
-<a-plane position="4.87 2.8 4" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 4" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo6; shader: flat"></a-plane>
-<a-text value="My favorite person"
-position="4.78 1.25 4" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <a-entity id="girlCharacter"
+    position="1 0 1"
+    rotation="0 180 0"
+    scale="0.8 0.8 0.8">
+    <a-entity gltf-model="#girl"></a-entity>
+  </a-entity>
 
-<a-plane position="4.87 2.8 -2" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -2" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo7; shader: flat"></a-plane>
-<a-text value="Special moments"
-position="4.78 1.25 -2" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <!-- إطارات الصور على الجدار الأيسر -->
+  <a-plane src="#photo1" width="2.1" height="1.7"
+    position="-4.85 2.7 -3" rotation="0 90 0"></a-plane>
+  <a-plane src="#photo2" width="2.1" height="1.7"
+    position="-4.85 2.7 -9" rotation="0 90 0"></a-plane>
+  <a-plane src="#photo3" width="2.1" height="1.7"
+    position="-4.85 2.7 -15" rotation="0 90 0"></a-plane>
+  <a-plane src="#photo5" width="2.1" height="1.7"
+    position="-4.85 2.7 -21" rotation="0 90 0"></a-plane>
+  <a-plane src="#photo6" width="2.1" height="1.7"
+    position="-4.85 2.7 -26" rotation="0 90 0"></a-plane>
 
-<a-plane position="4.87 2.8 -8" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -8" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo8; shader: flat"></a-plane>
-<a-text value="Our happiness"
-position="4.78 1.25 -8" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <!-- إطارات الصور على الجدار الأيمن -->
+  <a-plane src="#photo7" width="2.1" height="1.7"
+    position="4.85 2.7 -3" rotation="0 -90 0"></a-plane>
+  <a-plane src="#photo8" width="2.1" height="1.7"
+    position="4.85 2.7 -9" rotation="0 -90 0"></a-plane>
+  <a-plane src="#photo9" width="2.1" height="1.7"
+    position="4.85 2.7 -15" rotation="0 -90 0"></a-plane>
+  <a-plane src="#photo10" width="2.1" height="1.7"
+    position="4.85 2.7 -21" rotation="0 -90 0"></a-plane>
 
-<a-plane position="4.87 2.8 -14" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -14" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo9; shader: flat"></a-plane>
-<a-text value="A beautiful story"
-position="4.78 1.25 -14" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <!-- الشاشة الكبيرة -->
+  <a-plane position="0 2.7 -27.7"
+    width="7" height="3.5"
+    color="#130c19"></a-plane>
 
-<a-plane position="4.87 2.8 -20" rotation="0 -90 0"
-width="2.3" height="2.8" color="#d9a5b8"></a-plane>
-<a-plane position="4.82 2.8 -20" rotation="0 -90 0"
-width="2" height="2.5" material="src: #photo10; shader: flat"></a-plane>
-<a-text value="My favorite memories"
-position="4.78 1.25 -20" rotation="0 -90 0"
-align="center" color="#ffd2e7" width="3"></a-text>
+  <a-text value="A SPECIAL QUESTION ❤️"
+    position="0 3.2 -27.6"
+    align="center" color="#ff9bc9"
+    width="7"></a-text>
 
-<!-- Final message room -->
-<a-text value="A SPECIAL MESSAGE FOR ALIYAH"
-position="0 4 -22.7" align="center"
-color="#ffd2e7" width="8"></a-text>
+  <!-- الخاتم -->
+  <a-torus position="0 1.3 -3.5"
+    radius="0.25" radius-tubular="0.045"
+    color="#ffd700" visible="false"
+    id="ring"></a-torus>
 
-<a-box position="0 2 -23.5"
-width="4.5" height="2.7" depth=".2"
-color="#6d3555"></a-box>
-
-<a-text value="You make my world beautiful."
-position="0 2.4 -23.35" align="center"
-color="white" width="5"></a-text>
-
-<a-text value="I love you and miss you so much. ❤️"
-position="0 1.7 -23.35" align="center"
-color="#ffb8d6" width="4.5"></a-text>
-
-<a-text value="Since November 28, 2026"
-position="0 1.1 -23.35" align="center"
-color="white" width="3.5"></a-text>
-
-<!-- Camera -->
-<a-entity id="cameraRig" position="0 1.7 6">
-<a-camera look-controls="touchEnabled: true"
-wasd-controls-enabled="false"></a-camera>
-</a-entity>
+  <!-- الكاميرا -->
+  <a-entity id="cameraRig" position="0 1.6 5">
+    <a-camera look-controls wasd-controls="enabled: false"></a-camera>
+  </a-entity>
 
 </a-scene>
 
 <script>
+function hideAllPanels() {
+  document.querySelectorAll(".panel").forEach(panel => {
+    panel.classList.add("hidden");
+  });
+}
+
 function startMuseum() {
-document.getElementById('intro').style.display='none';
+  hideAllPanels();
+  document.getElementById("hello").classList.remove("hidden");
 }
 
-function move(direction) {
-const rig = document.getElementById('cameraRig');
-const camera = rig.querySelector('a-camera');
-const rotation = camera.object3D.rotation.y;
+function walkToScreen() {
+  hideAllPanels();
 
-let x=0,z=0;
+  const boy = document.getElementById("boyCharacter");
+  const girl = document.getElementById("girlCharacter");
 
-if(direction===1) {
-x=-Math.sin(rotation);
-z=-Math.cos(rotation);
-}
-if(direction===-1) {
-x=Math.sin(rotation);
-z=Math.cos(rotation);
-}
-if(direction===2) {
-x=-Math.cos(rotation);
-z=Math.sin(rotation);
-}
-if(direction===3) {
-x=Math.cos(rotation);
-z=-Math.sin(rotation);
+  boy.setAttribute("animation__move", {
+    property: "position",
+    to: "-0.8 0 -3",
+    dur: 3500,
+    easing: "easeInOutQuad"
+  });
+
+  girl.setAttribute("animation__move", {
+    property: "position",
+    to: "0.8 0 -3",
+    dur: 3500,
+    easing: "easeInOutQuad"
+  });
+
+  document.getElementById("walking").classList.remove("hidden");
 }
 
-const p=rig.object3D.position;
-p.x=Math.max(-4,Math.min(4,p.x+x));
-p.z=Math.max(-23,Math.min(7,p.z+z));
+function showProposal() {
+  hideAllPanels();
+  document.getElementById("ring").setAttribute("visible", true);
+  document.getElementById("proposal").classList.remove("hidden");
+}
+
+let yesSize = 18;
+
+function chooseNo() {
+  yesSize += 8;
+  document.getElementById("yesButton").style.fontSize =
+    yesSize + "px";
+  document.getElementById("yesButton").style.padding =
+    (14 + yesSize / 3) + "px " + (28 + yesSize / 3) + "px";
+}
+
+function chooseYes() {
+  hideAllPanels();
+  document.getElementById("messagePanel").classList.remove("hidden");
+}
+
+function showMyMessage() {
+  const message = document.getElementById("myMessage").value;
+
+  if (!message.trim()) {
+    alert("Write your message first ❤️");
+    return;
+  }
+
+  hideAllPanels();
+  document.getElementById("messageResult").textContent = message;
+  document.getElementById("finalPanel").classList.remove("hidden");
 }
 </script>
 
 </body>
 </html>
-
-
