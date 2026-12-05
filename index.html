@@ -2,284 +2,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aliyah's Virtual Museum ❤️</title>
-
-<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
-
-<style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #160b18;
-}
-.panel {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  background: rgba(20, 5, 22, 0.94);
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 22px;
-  box-sizing: border-box;
-}
-h1 { color: #ff9bc9; }
-button {
-  border: 0;
-  border-radius: 25px;
-  padding: 14px 28px;
-  margin: 10px;
-  font-size: 18px;
-  background: #ff75b5;
-  color: white;
-  cursor: pointer;
-}
-input, textarea {
-  width: 90%;
-  max-width: 420px;
-  padding: 13px;
-  border-radius: 12px;
-  border: none;
-  margin: 10px;
-  font-size: 16px;
-}
-#messageResult {
-  white-space: pre-wrap;
-  color: #ffc1df;
-  font-size: 20px;
-  max-width: 500px;
-}
-.hidden { display: none !important; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Virtual Museum</title>
+  <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 </head>
 
-<body>
-
-<!-- البداية -->
-<div class="panel" id="welcome">
-  <h1>Welcome to our Museum ❤️</h1>
-  <p>A special place made for Aliyah</p>
-  <button onclick="startMuseum()">Enter Museum</button>
-</div>
-
-<!-- التحية -->
-<div class="panel hidden" id="hello">
-  <h1>Hi babe ❤️</h1>
-  <p>I'm happy you're here.</p>
-  <button onclick="walkToScreen()">Let's go</button>
-</div>
-
-<!-- الانتقال للشاشة -->
-<div class="panel hidden" id="walking">
-  <h1>Come with me ❤️</h1>
-  <p>I have something special for you.</p>
-  <button onclick="showProposal()">Continue</button>
-</div>
-
-<!-- السؤال -->
-<div class="panel hidden" id="proposal">
-  <h1>Will you marry me? 💍</h1>
-  <button id="yesButton" onclick="chooseYes()">YES ❤️</button>
-  <button id="noButton" onclick="chooseNo()">NO</button>
-</div>
-
-<!-- الرسالة التي تكتبها بنفسك -->
-<div class="panel hidden" id="messagePanel">
-  <h1>You made me happy! ❤️</h1>
-  <p>Write your own message:</p>
-  <textarea id="myMessage" rows="5"
-    placeholder="Write your message here..."></textarea>
-  <button onclick="showMyMessage()">Show my message</button>
-</div>
-
-<div class="panel hidden" id="finalPanel">
-  <h1>❤️</h1>
-  <div id="messageResult"></div>
-</div>
-
-<a-scene background="color: #241629">
+<body style="margin:0">
+<a-scene background="color: #172033">
 
   <a-assets>
-    <a-asset-item id="boy" src="./Casual_man.glb"></a-asset-item>
-    <a-asset-item id="girl" src="./Casual_woman.Glb"></a-asset-item>
-
-    <img id="photo1" crossorigin="anonymous"
-      src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg">
-    <img id="photo2" crossorigin="anonymous"
-      src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg">
-    <img id="photo3" crossorigin="anonymous"
-      src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg">
-    <img id="photo5" crossorigin="anonymous"
-      src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg">
-    <img id="photo6" crossorigin="anonymous"
-      src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg">
-    <img id="photo7" crossorigin="anonymous"
-      src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg">
-    <img id="photo8" crossorigin="anonymous"
-      src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg">
-    <img id="photo9" crossorigin="anonymous"
-      src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg">
-    <img id="photo10" crossorigin="anonymous"
-      src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg">
+    <img id="photo1" src="https://i.ibb.co/vxg3tHDP/Snapchat-398125916.jpg">
+    <img id="photo2" src="https://i.ibb.co/mFCD8mXm/Snapchat-1029326169.jpg">
+    <img id="photo3" src="https://i.ibb.co/TxXFxFTW/Snapchat-1088918405.jpg">
+    <img id="photo4" src="https://i.ibb.co/Qj6dLzBd/file-0000000038a882109c90ba886dfee0ca.png">
+    <img id="photo5" src="https://i.ibb.co/ymCzQ2sn/IMG-20261130-070159-160.jpg">
+    <img id="photo6" src="https://i.ibb.co/hxzgB99m/IMG-20261130-070140-382.jpg">
+    <img id="photo7" src="https://i.ibb.co/nTh9cx7/Snapchat-1025518812.jpg">
+    <img id="photo8" src="https://i.ibb.co/sdB9qMwQ/Snapchat-98288309.jpg">
+    <img id="photo9" src="https://i.ibb.co/xKzr2MJQ/Snapchat-445567521.jpg">
+    <img id="photo10" src="https://i.ibb.co/1Yvrk5hc/Snapchat-747193950.jpg">
   </a-assets>
 
-  <!-- الغرفة -->
-  <a-plane rotation="-90 0 0" width="10" height="36"
-    color="#39263f" position="0 0 -10"></a-plane>
+  <!-- Floor and ceiling -->
+  <a-box position="0 -0.15 0" width="12" height="0.3" depth="16"
+    color="#292638"></a-box>
+  <a-box position="0 4 0" width="12" height="0.2" depth="16"
+    color="#25243a"></a-box>
 
-  <a-plane rotation="90 0 0" width="10" height="36"
-    color="#241629" position="0 5 -10"></a-plane>
+  <!-- Walls -->
+  <a-box position="-6 2 0" width="0.2" height="4" depth="16"
+    color="#40344a"></a-box>
+  <a-box position="6 2 0" width="0.2" height="4" depth="16"
+    color="#40344a"></a-box>
+  <a-box position="0 2 -8" width="12" height="4" depth="0.2"
+    color="#40344a"></a-box>
+  <a-box position="0 2 8" width="12" height="4" depth="0.2"
+    color="#40344a"></a-box>
 
-  <a-plane rotation="0 90 0" width="36" height="5"
-    color="#4b3150" position="-5 2.5 -10"></a-plane>
+  <!-- Left wall photos -->
+  <a-image src="#photo1" position="-5.87 2.8 5.5" rotation="0 90 0" width="2" height="1.5"></a-image>
+  <a-image src="#photo2" position="-5.87 2.8 1.8" rotation="0 90 0" width="2" height="1.5"></a-image>
+  <a-image src="#photo3" position="-5.87 2.8 -1.8" rotation="0 90 0" width="2" height="1.5"></a-image>
+  <a-image src="#photo4" position="-5.87 2.8 -5.5" rotation="0 90 0" width="2" height="1.5"></a-image>
 
-  <a-plane rotation="0 -90 0" width="36" height="5"
-    color="#4b3150" position="5 2.5 -10"></a-plane>
+  <!-- Right wall photos -->
+  <a-image src="#photo5" position="5.87 2.8 5.5" rotation="0 -90 0" width="2" height="1.5"></a-image>
+  <a-image src="#photo6" position="5.87 2.8 1.8" rotation="0 -90 0" width="2" height="1.5"></a-image>
+  <a-image src="#photo7" position="5.87 2.8 -1.8" rotation="0 -90 0" width="2" height="1.5"></a-image>
+  <a-image src="#photo8" position="5.87 2.8 -5.5" rotation="0 -90 0" width="2" height="1.5"></a-image>
 
-  <a-plane width="10" height="5" color="#241629"
-    position="0 2.5 -28"></a-plane>
+  <!-- Back wall photos -->
+  <a-image src="#photo9" position="-2 2.7 -7.87" width="2" height="1.5"></a-image>
+  <a-image src="#photo10" position="2 2.7 -7.87" width="2" height="1.5"></a-image>
 
-  <!-- إضاءة -->
-  <a-light type="ambient" intensity="1.5"></a-light>
-  <a-light type="point" intensity="1.8"
-    position="0 4 0" distance="20"></a-light>
-  <a-light type="point" intensity="1.5"
-    position="0 4 -12" distance="20"></a-light>
+  <!-- Museum title -->
+  <a-text value="OUR MEMORIES"
+    position="0 3.6 -7.7"
+    align="center"
+    color="#ffd9ed"
+    width="8"></a-text>
 
-  <!-- الشخصيات -->
-  <a-entity id="boyCharacter"
-    position="-1 0 1"
-    rotation="0 0 0"
-    scale="0.8 0.8 0.8">
-    <a-entity gltf-model="#boy"></a-entity>
-  </a-entity>
+  <a-light type="ambient" color="#ffffff" intensity="1.2"></a-light>
+  <a-light type="point" position="0 3 0" intensity="1.5" color="#ffc9e8"></a-light>
 
-  <a-entity id="girlCharacter"
-    position="1 0 1"
-    rotation="0 180 0"
-    scale="0.8 0.8 0.8">
-    <a-entity gltf-model="#girl"></a-entity>
-  </a-entity>
-
-  <!-- إطارات الصور على الجدار الأيسر -->
-  <a-plane src="#photo1" width="2.1" height="1.7"
-    position="-4.85 2.7 -3" rotation="0 90 0"></a-plane>
-  <a-plane src="#photo2" width="2.1" height="1.7"
-    position="-4.85 2.7 -9" rotation="0 90 0"></a-plane>
-  <a-plane src="#photo3" width="2.1" height="1.7"
-    position="-4.85 2.7 -15" rotation="0 90 0"></a-plane>
-  <a-plane src="#photo5" width="2.1" height="1.7"
-    position="-4.85 2.7 -21" rotation="0 90 0"></a-plane>
-  <a-plane src="#photo6" width="2.1" height="1.7"
-    position="-4.85 2.7 -26" rotation="0 90 0"></a-plane>
-
-  <!-- إطارات الصور على الجدار الأيمن -->
-  <a-plane src="#photo7" width="2.1" height="1.7"
-    position="4.85 2.7 -3" rotation="0 -90 0"></a-plane>
-  <a-plane src="#photo8" width="2.1" height="1.7"
-    position="4.85 2.7 -9" rotation="0 -90 0"></a-plane>
-  <a-plane src="#photo9" width="2.1" height="1.7"
-    position="4.85 2.7 -15" rotation="0 -90 0"></a-plane>
-  <a-plane src="#photo10" width="2.1" height="1.7"
-    position="4.85 2.7 -21" rotation="0 -90 0"></a-plane>
-
-  <!-- الشاشة الكبيرة -->
-  <a-plane position="0 2.7 -27.7"
-    width="7" height="3.5"
-    color="#130c19"></a-plane>
-
-  <a-text value="A SPECIAL QUESTION ❤️"
-    position="0 3.2 -27.6"
-    align="center" color="#ff9bc9"
-    width="7"></a-text>
-
-  <!-- الخاتم -->
-  <a-torus position="0 1.3 -3.5"
-    radius="0.25" radius-tubular="0.045"
-    color="#ffd700" visible="false"
-    id="ring"></a-torus>
-
-  <!-- الكاميرا -->
-  <a-entity id="cameraRig" position="0 1.6 5">
-    <a-camera look-controls wasd-controls="enabled: false"></a-camera>
+  <a-entity position="0 1.6 6">
+    <a-camera wasd-controls look-controls>
+      <a-cursor color="#ffb6d9"></a-cursor>
+    </a-camera>
   </a-entity>
 
 </a-scene>
-
-<script>
-function hideAllPanels() {
-  document.querySelectorAll(".panel").forEach(panel => {
-    panel.classList.add("hidden");
-  });
-}
-
-function startMuseum() {
-  hideAllPanels();
-  document.getElementById("hello").classList.remove("hidden");
-}
-
-function walkToScreen() {
-  hideAllPanels();
-
-  const boy = document.getElementById("boyCharacter");
-  const girl = document.getElementById("girlCharacter");
-
-  boy.setAttribute("animation__move", {
-    property: "position",
-    to: "-0.8 0 -3",
-    dur: 3500,
-    easing: "easeInOutQuad"
-  });
-
-  girl.setAttribute("animation__move", {
-    property: "position",
-    to: "0.8 0 -3",
-    dur: 3500,
-    easing: "easeInOutQuad"
-  });
-
-  document.getElementById("walking").classList.remove("hidden");
-}
-
-function showProposal() {
-  hideAllPanels();
-  document.getElementById("ring").setAttribute("visible", true);
-  document.getElementById("proposal").classList.remove("hidden");
-}
-
-let yesSize = 18;
-
-function chooseNo() {
-  yesSize += 8;
-  document.getElementById("yesButton").style.fontSize =
-    yesSize + "px";
-  document.getElementById("yesButton").style.padding =
-    (14 + yesSize / 3) + "px " + (28 + yesSize / 3) + "px";
-}
-
-function chooseYes() {
-  hideAllPanels();
-  document.getElementById("messagePanel").classList.remove("hidden");
-}
-
-function showMyMessage() {
-  const message = document.getElementById("myMessage").value;
-
-  if (!message.trim()) {
-    alert("Write your message first ❤️");
-    return;
-  }
-
-  hideAllPanels();
-  document.getElementById("messageResult").textContent = message;
-  document.getElementById("finalPanel").classList.remove("hidden");
-}
-</script>
-
 </body>
 </html>
